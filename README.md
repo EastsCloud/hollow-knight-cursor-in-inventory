@@ -1,14 +1,24 @@
 # CursorInInventory
 
-空洞骑士物品栏光标 · 1.0.0
+空洞骑士物品栏鼠标操作 · 2.0.0
 
-在物品栏、护符、日志和地图页使用键鼠时显示系统光标。使用手柄时隐藏，移动鼠标或使用键盘即可切回。关闭物品栏后交回游戏管理。
+键鼠操作时显示系统光标，使用手柄时自动隐藏。可单独安装，也可作为 [BenchwarpInAtlas](https://github.com/EastsCloud/hollow-knight-benchwarp-in-atlas) 的前置。建议同时更新传送模组，避免旧版在按下鼠标时直接传送。
 
-通过 Modding API 的 CursorHook 控制光标，避免与游戏逐帧争夺可见性。为 [BenchAtlasPad](https://github.com/EastsCloud/hollow-knight-benchwarp-in-atlas) 提供统一的鼠标位置与左键事件。原版没有鼠标交互的格子仍沿用原有操作。
+| 操作 | 效果 |
+| --- | --- |
+| 左键点击物品栏左右箭头 | 在已解锁的物品、护符、地图和日志页间切换 |
+| 点击总览中可见的地图区域 | 放大该区域 |
+| 按住左键拖动已放大的地图 | 在原版移动范围内平移 |
+| 地图滚轮上 / 下 | 放大指向的区域 / 缩小 |
+| 右键 | 放大时缩小地图，其他时候请求关闭物品栏 |
+| 点击护符格或上方已装备的护符 | 通过原版流程装备或卸下，仍受长椅、槽位和特殊护符条件限制 |
+| 日志页滚轮 | 上下浏览 |
+
+点击在松开时触发，移动超过阈值会取消点击。未列出的原版控件仍使用原有按键。
 
 ## 接入其他模组
 
-引用 CursorInInventory.dll，在 InventoryPointer.Pointer 上读取 Visible、Position 和 LeftPressed。Position 使用屏幕左上角为原点，单位为像素。LeftPressed 只在按下当帧生效。调用 SetExtraPanel(true) 可在独立面板中启用同一光标，面板关闭时调用 SetExtraPanel(false)。
+引用 CursorInInventory.dll。InventoryPointer.Pointer 提供 Visible、Position、LeftPressed 和 InventoryClick。Position 为左上角原点的屏幕像素坐标。InventoryClick 在左键松开且未拖动时调用，返回 true 表示已处理。独立面板显示时可用 SetExtraPanel(true) 临时接管，结束后调用 SetExtraPanel(false)。卸载时取消事件订阅。
 
 ## 安装
 

@@ -7,7 +7,7 @@ namespace InventoryPointer
     // its visibility decision by changing Cursor.visible in LateUpdate.
     public sealed class CursorInInventory : Mod
     {
-        public override string GetVersion() { return "1.0.0"; }
+        public override string GetVersion() { return "2.0.0"; }
         public override int LoadPriority() { return -100; }
 
         public override void Initialize()
@@ -19,7 +19,7 @@ namespace InventoryPointer
         }
     }
 
-    public sealed class Pointer : MonoBehaviour
+    public sealed partial class Pointer : MonoBehaviour
     {
         private static Pointer instance;
         private static bool extraPanel;
@@ -112,7 +112,7 @@ namespace InventoryPointer
             else ModHooks.CursorHook -= Draw;
         }
 
-        private void LateUpdate() { Sample(); Refresh(); }
+        private void LateUpdate() { Sample(); Refresh(); HandleInventory(); }
         private void Draw() { Cursor.visible = Visible; }
         private void OnDestroy()
         {
